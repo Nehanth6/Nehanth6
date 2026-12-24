@@ -1,31 +1,44 @@
 name: Generate contribution animations
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/contributions.yml'
   schedule:
-    - cron: "0 0 * * *"
+    - cron: '0 0 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: contribution-animations
+  cancel-in-progress: false
+
 jobs:
   generate:
     runs-on: ubuntu-latest
-
+    timeout-minutes: 15
     steps:
       - name: Generate Pac-Man animation
         uses: abozanona/pacman-contribution-graph@main
         with:
           github_user_name: Nehanth6
-
       - name: Generate Snake animation
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: Nehanth6
           outputs: |
             dist/github-snake.svg
-            dist/github-snake-dark.svg
-
+            dist/github-snake-dark.svg?palette=github-dark
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Verify generated SVG files
+        run: |
+          for file in pacman-contribution-graph.svg pacman-contribution-graph-dark.svg github-snake.svg github-snake-dark.svg; do
+            test -s "dist/$file" || exit 1
+          done
       - name: Publish animations
         uses: crazy-max/ghaction-github-pages@v4
         with:
