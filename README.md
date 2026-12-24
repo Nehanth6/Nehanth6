@@ -1,8 +1,8 @@
 <div align="center">
 
-<img width="100%" src="./assets/banner.svg" alt="Nehanth Reddy — AI / ML | Full-Stack Developer"/>
+<img width="100%" src="./assets/banner.svg" alt="Nehanth Reddy - AI/ML Developer | Full-Stack Engineer | CS Undergrad"/>
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=19&pause=1000&color=22D3EE&center=true&vCenter=true&width=650&lines=Building+Intelligent+Systems;AI+%26+Machine+Learning;Full-Stack+Development" alt="Animated introduction"/>
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=19&pause=1000&color=22D3EE&center=true&vCenter=true&width=850&lines=AI%2FML%20Developer%20%7C%20Full-Stack%20Engineer%20%7C%20CS%20Undergrad" alt="AI/ML Developer | Full-Stack Engineer | CS Undergrad"/>
 
 ![Education](https://img.shields.io/badge/SRM-Class%20of%202028-0891b2?style=for-the-badge)
 
