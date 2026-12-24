@@ -1,32 +1,21 @@
 name: Generate contribution animations
-
 on:
   push:
     branches: [main]
-    paths:
-      - '.github/workflows/contributions.yml'
+    paths: ['.github/workflows/contributions.yml']
   schedule:
-    - cron: '0 0 * * *'
+    - cron: '0 */6 * * *'
   workflow_dispatch:
-
 permissions:
   contents: write
-
 concurrency:
   group: contribution-animations
   cancel-in-progress: false
-
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
     steps:
-      - name: Generate Pac-Man animation
-        uses: abozanona/pacman-contribution-graph@main
-        with:
-          github_user_name: Nehanth6
-      - name: Generate Snake animation
-        uses: Platane/snk/svg-only@v3
+      - uses: Platane/snk/svg-only@v3
         with:
           github_user_name: Nehanth6
           outputs: |
@@ -34,13 +23,15 @@ jobs:
             dist/github-snake-dark.svg?palette=github-dark
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Verify generated SVG files
+      - name: Generate contribution count from GitHub
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          for file in pacman-contribution-graph.svg pacman-contribution-graph-dark.svg github-snake.svg github-snake-dark.svg; do
-            test -s "dist/$file" || exit 1
-          done
-      - name: Publish animations
-        uses: crazy-max/ghaction-github-pages@v4
+          count=$(gh api graphql -f query='query { user(login: "Nehanth6") { contributionsCollection { contributionCalendar { totalContributions } } } }' --jq '.data.user.contributionsCollection.contributionCalendar.totalContributions')
+          [[ "$count" =~ ^[0-9]+$ ]] || exit 1
+          printf '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="100" viewBox="0 0 480 100"><rect width="480" height="100" rx="12" fill="#0d1117"/><text x="240" y="43" text-anchor="middle" font-family="sans-serif" font-size="30" fill="#22d3ee">%s</text><text x="240" y="73" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#c9d1d9">Contributions in the last year</text></svg>' "$count" > dist/contributions.svg
+          echo "GitHub contribution count: $count"
+      - uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
           build_dir: dist

@@ -53,16 +53,12 @@ I'm Nehanth Reddy Gottimukkula, a computer science undergraduate passionate abou
 <img width="48%" src="https://github-readme-stats.vercel.app/api?username=Nehanth6&show_icons=true&theme=github_dark&hide_border=true" alt="GitHub statistics"/>
 <img width="48%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Nehanth6&layout=compact&theme=github_dark&hide_border=true" alt="Repository language statistics"/>
 <br/>
-<img width="70%" src="https://streak-stats.demolab.com?user=Nehanth6&theme=github-dark-blue&hide_border=true" alt="Contribution streak"/>
+<img width="70%" src="https://raw.githubusercontent.com/Nehanth6/Nehanth6/output/contributions.svg" alt="GitHub contributions in the last year"/>
 </div>
 
-## 05 / Contribution Animations
+## 05 / Contribution Animation
 
 <div align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Nehanth6/Nehanth6/output/pacman-contribution-graph-dark.svg"/>
-  <img width="100%" alt="Pac-Man contribution animation" src="https://raw.githubusercontent.com/Nehanth6/Nehanth6/output/pacman-contribution-graph.svg"/>
-</picture>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Nehanth6/Nehanth6/output/github-snake-dark.svg"/>
   <img width="100%" alt="Snake contribution animation" src="https://raw.githubusercontent.com/Nehanth6/Nehanth6/output/github-snake.svg"/>
