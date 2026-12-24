@@ -1,6 +1,6 @@
 <div align="center">
 
-<img width="100%" src="./assets/banner.svg" alt="Nehanth Reddy - AI/ML Developer | Full-Stack Engineer | CS Undergrad"/>
+<img width="100%" src="./assets/banner-v2.svg" alt="Nehanth Reddy - AI/ML Developer | Full-Stack Engineer | CS Undergrad"/>
 
 <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=19&pause=1000&color=22D3EE&center=true&vCenter=true&width=850&lines=AI%2FML%20Developer%20%7C%20Full-Stack%20Engineer%20%7C%20CS%20Undergrad" alt="AI/ML Developer | Full-Stack Engineer | CS Undergrad"/>
 
